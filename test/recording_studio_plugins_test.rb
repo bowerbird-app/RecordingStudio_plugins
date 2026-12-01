@@ -4,7 +4,7 @@ require "test_helper"
 
 class RecordingStudioPluginsTest < Minitest::Test
   def test_version_matches_release
-    assert_equal "0.12.0", ::RecordingStudioPlugins::VERSION
+    assert_equal "0.13.0", ::RecordingStudioPlugins::VERSION
   end
 
   def test_engine_exists
@@ -75,7 +75,7 @@ class RecordingStudioPluginsTest < Minitest::Test
 
     refute_includes gemfile, "widen_recording_studio_requirement"
     assert_includes gemfile, github_pin("recording_studio", "~> 7.8", "RecordingStudio", "v7.8.0")
-    assert_includes gemfile, github_pin("recording_studio_dashboard", "~> 0.6", "RecordingStudio_dashboard", "v0.6.0")
+    assert_includes gemfile, github_pin("recording_studio_dashboard", "~> 0.8", "RecordingStudio_dashboard", "v0.8.0")
     assert_includes gemfile, github_pin(
       "recording_studio_accessible", "~> 0.58", "RecordingStudio_accessible", "v0.58.0"
     )

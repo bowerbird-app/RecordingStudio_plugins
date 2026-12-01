@@ -34,7 +34,10 @@ class BootTest < Minitest::Test
   def test_changelog_records_upgrade_notes_for_this_version
     changelog = File.read(File.expand_path("../CHANGELOG.md", __dir__))
 
+    assert_includes changelog, "## [0.13.0]"
     assert_includes changelog, "## [0.12.0]"
+    assert_includes changelog, "recording_studio.plugins.dashboard.row_title"
+    assert_includes changelog, "Featured In passes the method results through, so it just works."
     assert_includes changelog, "## [0.11.0]"
     assert_includes changelog, "## [0.10.0]"
     assert_includes changelog, "## [0.9.0]"
@@ -52,7 +55,8 @@ class BootTest < Minitest::Test
     assert_includes changelog, "There are no tables to migrate."
     assert_includes changelog, "**BREAKING:**"
     assert_includes changelog, "Oauth's stack (Admin, API, Cache, Metrics, Site Settings, Trashable)"
-    assert_includes changelog, "compare/v0.12.0...HEAD"
+    assert_includes changelog, "compare/v0.13.0...HEAD"
+    assert_includes changelog, "compare/v0.12.0...v0.13.0"
     assert_includes changelog, "compare/v0.11.0...v0.12.0"
     assert_includes changelog, "compare/v0.10.0...v0.11.0"
     assert_includes changelog, "compare/v0.9.0...v0.10.0"
@@ -61,6 +65,6 @@ class BootTest < Minitest::Test
     assert_includes changelog, "compare/v0.7.0...v0.8.0"
     footer = changelog.lines.last(20).join
     refute_includes footer, "https://github.com/bowerbird-app/recording_studio_plugins"
-    assert_includes footer, "https://github.com/bowerbird-app/RecordingStudio_plugins/compare/v0.12.0...HEAD"
+    assert_includes footer, "https://github.com/bowerbird-app/RecordingStudio_plugins/compare/v0.13.0...HEAD"
   end
 end

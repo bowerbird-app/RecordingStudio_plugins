@@ -28,7 +28,7 @@ class InstallablePluginsWidgetTest < Minitest::Test
     end
 
     assert_equal :empty, result.state
-    assert_equal "Nothing to connect right now.", result.message
+    assert_equal "recording_studio.plugins.dashboard.empty", result.message
   end
 
   def test_prepare_returns_empty_when_nothing_is_visible
@@ -121,6 +121,14 @@ class InstallablePluginsWidgetTest < Minitest::Test
     RecordingStudioAccessible.stub(:authorized?, ->(**) { raise "boom" }) do
       refute RecordingStudioPlugins::Dashboard::InstallablePlugins.visible?(admin_context)
     end
+  end
+
+  def test_row_and_empty_copy_are_i18n_keys
+    plugins = RecordingStudioPlugins::Dashboard::InstallablePlugins
+
+    assert_equal "recording_studio.plugins.dashboard.empty", plugins.empty_message
+    assert_equal "recording_studio.plugins.dashboard.row_title", plugins.row_title
+    assert_equal "recording_studio.plugins.dashboard.show_more", plugins.show_more_label
   end
 
   def test_listing_exposes_connected_from_status

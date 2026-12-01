@@ -29,7 +29,7 @@ class DashboardRegistrationTest < Minitest::Test
     assert_equal RecordingStudioPlugins::Dashboard::InstallablePlugins::Component, registration[:component]
     assert_equal 12, registration[:default_span]
     assert_equal :message, registration[:empty]
-    assert_equal "Nothing to connect right now.", registration[:empty_message]
+    assert_equal "recording_studio.plugins.dashboard.empty", registration[:empty_message]
     assert_respond_to registration[:permission], :call
     assert_respond_to registration[:component], :prepare
   ensure
@@ -76,11 +76,11 @@ class DashboardRegistrationTest < Minitest::Test
     refute_includes engine, "RecordingStudioDashboard.reset!"
   end
 
-  def test_dummy_pins_dashboard_v0_6_0
+  def test_dummy_pins_dashboard_v0_8_0
     dummy_gemfile = File.read(File.expand_path("dummy/Gemfile", __dir__))
     root_gemfile = File.read(File.expand_path("../Gemfile", __dir__))
 
-    pin = 'gem "recording_studio_dashboard", "~> 0.6", github: "bowerbird-app/RecordingStudio_dashboard", tag: "v0.6.0"'
+    pin = 'gem "recording_studio_dashboard", "~> 0.8", github: "bowerbird-app/RecordingStudio_dashboard", tag: "v0.8.0"'
     assert_includes dummy_gemfile, pin
     assert_includes root_gemfile, pin
   end
