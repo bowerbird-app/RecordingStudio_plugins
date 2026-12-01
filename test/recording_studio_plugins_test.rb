@@ -110,7 +110,7 @@ class RecordingStudioPluginsTest < Minitest::Test
     )
     assert_includes gemfile, github_pin("recording_studio_cache", "~> 0.8", "RecordingStudio_cache", "v0.8.0")
     assert_includes gemfile, github_pin("flat_pack", "~> 0.2", "flatpack", "v0.2.0")
-    assert_includes gemfile, 'gem "puma", ">= 8.1.0"'
+    assert_includes gemfile, 'gem "puma", ">= 8.1.2"'
     assert_includes gemfile, 'gem "msgpack", ">= 1.8.7"'
     refute_includes gemfile, 'tag: "v0.1.213"'
     refute_includes gemfile, 'tag: "v4.7.0"'

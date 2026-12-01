@@ -29,7 +29,7 @@ gem "recording_studio_trashable", "~> 1.3",
     require: false
 
 gem "devise"
-gem "puma", ">= 8.1.0"
+gem "puma", ">= 8.1.2"
 gem "sprockets-rails"
 
 group :development, :test do

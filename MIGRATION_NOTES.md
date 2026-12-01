@@ -14,7 +14,7 @@
 - FlatPack dummy tag `v0.2.0`
 - Recording Studio Dashboard dummy tag `v0.8.0` (not a gemspec dependency)
 - Google Drive dummy tag `v0.7.0` and Dropbox dummy tag `v0.6.0` (not gemspec dependencies)
-- Puma `>= 8.1.0` and msgpack `>= 1.8.7` in the dummy app
+- Puma `>= 8.1.2` and msgpack `>= 1.8.7` in the dummy app
 - Create roots with `RecordingStudio.create_root_recording!(recordable, actor:)`. `root_recording_for` only finds a root.
 - The dummy `authorize_write` callback allows every write. `allow_unauthorized_writes` stays on so a missing actor can still record.
 - Events need `root_recording_id` (`add_root_recording_id_to_recording_studio_events`). The dummy migration is already present.
