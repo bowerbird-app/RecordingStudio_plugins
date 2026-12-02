@@ -42,13 +42,21 @@ module RecordingStudioPlugins
 
         def card_inner(item)
           tag.div(class: "flex items-center gap-3") do
-            safe_join(
-              [
-                plugin_icon(image_url: item.image_url, alt: item.name, size: :md),
-                tag.span(item.name)
-              ]
-            )
+            pieces = [
+              plugin_icon(image_url: item.image_url, alt: item.name, size: :md),
+              tag.span(item.name)
+            ]
+            pieces << connected_badge if item.connected
+            safe_join(pieces)
           end
+        end
+
+        def connected_badge
+          render FlatPack::Badge::Component.new(
+            text: RecordingStudio.t("recording_studio.plugins.status.connected"),
+            style: :success,
+            size: :sm
+          )
         end
 
         def card_attributes(item)

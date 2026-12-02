@@ -20,9 +20,21 @@ class InstallablePluginsWidgetTest < Minitest::Test
     restore_dashboard_preparation
   end
 
-  def test_prepare_returns_empty_when_every_visible_plugin_is_connected
+  def test_prepare_returns_connected_plugins_when_every_visible_plugin_is_connected
     register_plugin(:drive, connected: true)
+    register_plugin(:dropbox, connected: true, kind: :root)
 
+    result = with_directory_visibility do
+      RecordingStudioPlugins::Dashboard::InstallablePlugins.prepare(admin_context, {})
+    end
+
+    assert_equal :content, result.state
+    assert_nil result.message
+    assert_equal %i[drive dropbox], result.data.map(&:key).sort
+    assert result.data.all?(&:connected)
+  end
+
+  def test_prepare_returns_empty_when_there_are_no_listings
     result = with_directory_visibility do
       RecordingStudioPlugins::Dashboard::InstallablePlugins.prepare(admin_context, {})
     end
@@ -39,7 +51,7 @@ class InstallablePluginsWidgetTest < Minitest::Test
     assert_equal :empty, result.state
   end
 
-  def test_prepare_includes_unconnected_plugins_only
+  def test_prepare_includes_visible_plugins_whether_or_not_they_are_connected
     register_plugin(:drive, connected: false, kind: :root)
     register_plugin(:dropbox, connected: true, kind: :root)
     register_plugin(:chatgpt, connected: false, kind: :user)
@@ -52,12 +64,17 @@ class InstallablePluginsWidgetTest < Minitest::Test
     end
     admin_cards = admin_result.data
     member_cards = member_result.data
+    drive = admin_cards.find { |card| card.key == :drive }
+    dropbox = admin_cards.find { |card| card.key == :dropbox }
 
-    assert_equal %i[chatgpt drive], admin_cards.map(&:key).sort
+    assert_equal %i[chatgpt drive dropbox], admin_cards.map(&:key).sort
     assert_equal %i[chatgpt], member_cards.map(&:key)
     assert_equal "sample chatgpt", admin_cards.find { |card| card.key == :chatgpt }.name
-    assert_equal "/recording_studio_plugins/", admin_cards.find { |card| card.key == :drive }.href
-    refute admin_cards.find { |card| card.key == :drive }.external
+    assert_equal "/recording_studio_plugins/", drive.href
+    refute drive.external
+    refute drive.connected
+    assert dropbox.connected
+    refute member_cards.first.connected
     refute admin_result.truncated?
     refute member_result.truncated?
   end

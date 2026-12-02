@@ -74,6 +74,24 @@ class PluginsDashboardTest < ActionDispatch::IntegrationTest
     assert_select "[data-dashboard-row=installable_plugins] a", text: "Show more", count: 0
   end
 
+  test "connected workspace plugins stay on the row with a Connected badge" do
+    sign_in_and_switch(@admin)
+    connect_workspace!("google_drive")
+    connect_workspace!("dropbox")
+
+    get dashboard_path("plugins")
+
+    assert_response :success
+    assert_select "[data-dashboard-placement=installable_plugins][data-dashboard-state=content]"
+    placement = css_select("[data-dashboard-placement=installable_plugins]")
+    assert_includes placement.text, "Google Drive"
+    assert_includes placement.text, "Dropbox"
+    refute_includes placement.text, "Nothing to connect right now."
+    assert_select "[data-dashboard-placement=installable_plugins] span[class*='badge-success']",
+                  text: "Connected",
+                  count: 2
+  end
+
   test "empty state renders when nothing is left to connect" do
     sign_in_and_switch(@admin)
     RecordingStudioPlugins.configuration.hidden_keys = RecordingStudioPlugins.all.map(&:key)
@@ -107,6 +125,18 @@ class PluginsDashboardTest < ActionDispatch::IntegrationTest
   end
 
   private
+
+  def connect_workspace!(provider_key)
+    RecordingStudioOauth::OutboundConnection.create!(
+      provider_key: provider_key,
+      root_recording_id: @root.id,
+      connected_by: @admin,
+      access_token: "dummy-access-token",
+      refresh_token: "dummy-refresh-token",
+      status: "active",
+      granted_scopes: [ "files.read" ]
+    )
+  end
 
   def sign_in_and_switch(user)
     sign_in user

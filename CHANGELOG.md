@@ -7,6 +7,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.14.0] - 2026-12-02
+
+### Added
+- The plugins directory sets `flat_pack_page_nav` with a history back control and a close link to the host home page. The close tooltip is `recording_studio.plugins.nav.home` ("Home").
+
+### Changed
+- The installable-plugins dashboard row keeps connected plugins. Each connected card shows the same FlatPack badge the directory uses for a connected plugin (`text` "Connected", `style: :success`, `size: :sm`). `CardItem` now includes `connected`.
+- "Nothing to connect right now." shows only when `listings_for` returns no plugins. A row where every visible plugin is already connected stays content.
+- The four-card cap and `truncated` count every visible plugin, connected or not.
+
+### Upgrade notes
+- Hosts that overrode `plugins/index` should call `flat_pack_page_nav(round: true, style: :default, anchor_href: main_app.root_path, anchor_tooltip: plugin_copy("nav.home"))` if they still want the back and close controls.
+- Hosts that hid the dashboard row because everything was connected will now see those plugins, with a Connected badge on each connected card. Pass `connected` if you build a `CardItem` yourself.
+- The empty message key is unchanged (`recording_studio.plugins.dashboard.empty`). It no longer means "nothing left to connect."
+
 ## [0.13.0] - 2026-12-01
 
 ### Changed
@@ -328,7 +343,8 @@ New addons copied from this template are born on Recording Studio 4.x.
 - Comprehensive README and documentation
 - Basic test suite with Minitest
 
-[Unreleased]: https://github.com/bowerbird-app/RecordingStudio_plugins/compare/v0.13.0...HEAD
+[Unreleased]: https://github.com/bowerbird-app/RecordingStudio_plugins/compare/v0.14.0...HEAD
+[0.14.0]: https://github.com/bowerbird-app/RecordingStudio_plugins/compare/v0.13.0...v0.14.0
 [0.13.0]: https://github.com/bowerbird-app/RecordingStudio_plugins/compare/v0.12.0...v0.13.0
 [0.12.0]: https://github.com/bowerbird-app/RecordingStudio_plugins/compare/v0.11.0...v0.12.0
 [0.11.0]: https://github.com/bowerbird-app/RecordingStudio_plugins/compare/v0.10.0...v0.11.0

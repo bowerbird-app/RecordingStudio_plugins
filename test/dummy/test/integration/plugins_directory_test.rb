@@ -33,6 +33,14 @@ class PluginsDirectoryTest < ActionDispatch::IntegrationTest
     restore_plugins!
   end
 
+  test "directory page nav offers back and a home close" do
+    get recording_studio_plugins.root_path
+
+    assert_response :success
+    assert_select "nav.flat-pack-page-nav button[aria-label='Go back']"
+    assert_select "nav.flat-pack-page-nav a[href='/'][aria-label='Home']"
+  end
+
   test "directory renders plugins as two-column list items" do
     get recording_studio_plugins.root_path
 
