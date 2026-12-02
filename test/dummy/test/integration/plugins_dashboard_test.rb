@@ -45,6 +45,8 @@ class PluginsDashboardTest < ActionDispatch::IntegrationTest
     assert_select "[data-dashboard-row=installable_plugins]", text: /Plugins/
     assert_select "[data-dashboard-row=installable_plugins] a[href='/recording_studio_plugins/']",
                   text: "Show more"
+    refute_includes response.body, "recording_studio.plugins.dashboard.row_title"
+    refute_includes response.body, "recording_studio.plugins.dashboard.show_more"
     assert_includes response.body, "Google Drive"
     assert_includes response.body, "Dropbox"
     assert_includes response.body, "ChatGPT"
@@ -81,6 +83,7 @@ class PluginsDashboardTest < ActionDispatch::IntegrationTest
     assert_response :success
     assert_select "[data-dashboard-placement=installable_plugins][data-dashboard-state=empty]"
     assert_includes response.body, "Nothing to connect right now."
+    refute_includes response.body, "recording_studio.plugins.dashboard.empty"
     refute_includes response.body, "Google Drive"
     assert_select "[data-dashboard-row=installable_plugins] a", text: "Show more", count: 0
   ensure

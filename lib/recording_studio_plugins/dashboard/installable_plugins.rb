@@ -30,15 +30,15 @@ module RecordingStudioPlugins
         end
 
         def empty_message
-          copy("dashboard.empty")
+          "recording_studio.plugins.dashboard.empty"
         end
 
         def row_title
-          copy("dashboard.row_title")
+          "recording_studio.plugins.dashboard.row_title"
         end
 
         def show_more_label
-          copy("dashboard.show_more")
+          "recording_studio.plugins.dashboard.show_more"
         end
 
         def card_items(context)
@@ -82,10 +82,6 @@ module RecordingStudioPlugins
           context.public_send(name)
         rescue StandardError
           nil
-        end
-
-        def copy(key)
-          RecordingStudio.t("recording_studio.plugins.#{key}")
         end
       end
 

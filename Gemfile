@@ -13,7 +13,7 @@ gem "recording_studio_admin", "~> 2.20", github: "bowerbird-app/RecordingStudio_
 gem "recording_studio_api", "~> 1.21", github: "bowerbird-app/RecordingStudio_api", tag: "v1.21.2"
 gem "recording_studio_attachable", "~> 0.34", github: "bowerbird-app/RecordingStudio_attachable", tag: "v0.34.0"
 gem "recording_studio_cache", "~> 0.8", github: "bowerbird-app/RecordingStudio_cache", tag: "v0.8.0"
-gem "recording_studio_dashboard", "~> 0.6", github: "bowerbird-app/RecordingStudio_dashboard", tag: "v0.6.0"
+gem "recording_studio_dashboard", "~> 0.8", github: "bowerbird-app/RecordingStudio_dashboard", tag: "v0.8.0"
 gem "recording_studio_icons", "~> 0.5", github: "bowerbird-app/RecordingStudio_icons", tag: "v0.5.0"
 gem "recording_studio_logs", "~> 0.9", github: "bowerbird-app/RecordingStudio_logs", tag: "v0.9.0"
 gem "recording_studio_metrics", "~> 0.10",
@@ -29,7 +29,7 @@ gem "recording_studio_trashable", "~> 1.3",
     require: false
 
 gem "devise"
-gem "puma", ">= 8.1.0"
+gem "puma", ">= 8.1.2"
 gem "sprockets-rails"
 
 group :development, :test do

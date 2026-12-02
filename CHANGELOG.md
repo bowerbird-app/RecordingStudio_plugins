@@ -7,6 +7,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.13.0] - 2026-12-01
+
+### Changed
+- Dashboard row and widget copy is an i18n key. `InstallablePlugins.empty_message`, `row_title`, and `show_more_label` return `recording_studio.plugins.dashboard.empty`, `recording_studio.plugins.dashboard.row_title`, and `recording_studio.plugins.dashboard.show_more`. Recording Studio Dashboard 0.8 looks the key up when it renders. Anything else raises `ArgumentError`.
+- Dummy and development Gemfiles pin Recording Studio Dashboard `v0.8.0` (`~> 0.8`). The gemspec still does not depend on Dashboard.
+- Dummy and development locks move Puma to `8.1.4` (`>= 8.1.2`), `websocket-driver` to `0.9.2`, and the dummy's Brakeman to `8.1.1`. Puma `8.1.1` and `websocket-driver` `0.8.2` fail bundler-audit. `.ruby-version` is `3.3.14`. Brakeman 8.1.1 flags Ruby through `3.3.13` for CVE-2026-132825.
+
+### Upgrade notes
+- Host apps must now pass these values as keys (a Symbol or a dotted lowercase String). Featured In passes the method results through, so it just works.
+- Pin `recording_studio_dashboard` to `v0.8.0` with this release.
+
 ## [0.12.0] - 2026-11-19
 
 ### Changed
@@ -317,7 +328,8 @@ New addons copied from this template are born on Recording Studio 4.x.
 - Comprehensive README and documentation
 - Basic test suite with Minitest
 
-[Unreleased]: https://github.com/bowerbird-app/RecordingStudio_plugins/compare/v0.12.0...HEAD
+[Unreleased]: https://github.com/bowerbird-app/RecordingStudio_plugins/compare/v0.13.0...HEAD
+[0.13.0]: https://github.com/bowerbird-app/RecordingStudio_plugins/compare/v0.12.0...v0.13.0
 [0.12.0]: https://github.com/bowerbird-app/RecordingStudio_plugins/compare/v0.11.0...v0.12.0
 [0.11.0]: https://github.com/bowerbird-app/RecordingStudio_plugins/compare/v0.10.0...v0.11.0
 [0.10.0]: https://github.com/bowerbird-app/RecordingStudio_plugins/compare/v0.9.0...v0.10.0
