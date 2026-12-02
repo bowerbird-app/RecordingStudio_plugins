@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.14.1] - 2026-12-02
+
+### Changed
+- The plugins directory draws the plugin list inside one FlatPack Card with `border: :default`. The card sits in column 1 of the existing Grid (`cols: 2`, one `with_item(span: 1)`), under the directory page nav. Workspace plugins and inbound rows share that card. The empty-directory state and the inbound people modals stay outside the card. The rounded theme sets the card border width to 0. `border: :default` draws a 1px edge instead.
+
+### Upgrade notes
+- Nothing to migrate, and the registry, config, and host contract are unchanged. Hosts that render the gem directory view get the card under the page nav. A host that replaced `app/views/recording_studio_plugins/plugins/index` keeps its own markup. To match this release, wrap the column-1 lists in `FlatPack::Card` with `border: :default`.
+
 ## [0.14.0] - 2026-12-02
 
 ### Added
@@ -343,7 +351,8 @@ New addons copied from this template are born on Recording Studio 4.x.
 - Comprehensive README and documentation
 - Basic test suite with Minitest
 
-[Unreleased]: https://github.com/bowerbird-app/RecordingStudio_plugins/compare/v0.14.0...HEAD
+[Unreleased]: https://github.com/bowerbird-app/RecordingStudio_plugins/compare/v0.14.1...HEAD
+[0.14.1]: https://github.com/bowerbird-app/RecordingStudio_plugins/compare/v0.14.0...v0.14.1
 [0.14.0]: https://github.com/bowerbird-app/RecordingStudio_plugins/compare/v0.13.0...v0.14.0
 [0.13.0]: https://github.com/bowerbird-app/RecordingStudio_plugins/compare/v0.12.0...v0.13.0
 [0.12.0]: https://github.com/bowerbird-app/RecordingStudio_plugins/compare/v0.11.0...v0.12.0

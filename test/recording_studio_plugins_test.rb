@@ -4,7 +4,7 @@ require "test_helper"
 
 class RecordingStudioPluginsTest < Minitest::Test
   def test_version_matches_release
-    assert_equal "0.14.0", ::RecordingStudioPlugins::VERSION
+    assert_equal "0.14.1", ::RecordingStudioPlugins::VERSION
   end
 
   def test_engine_exists
@@ -249,6 +249,7 @@ class RecordingStudioPluginsTest < Minitest::Test
     assert_includes index, "content_for :subtitle"
     assert_includes index, "FlatPack::Grid::Component.new(cols: 2, gap: :sm)"
     assert_includes index, "with_item(span: 1)"
+    assert_includes index, "FlatPack::Card::Component.new(border: :default)"
     assert_includes index, "FlatPack::List::Component.new"
     assert_includes index, "flat_pack_page_nav("
     assert_includes index, "round: true"

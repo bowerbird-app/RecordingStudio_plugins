@@ -50,7 +50,17 @@ class PluginsDirectoryTest < ActionDispatch::IntegrationTest
     refute_select "[data-fp-page-layout-width='full']"
     assert_select "div[class*='grid'][class*='grid-cols-1'][class*='md:grid-cols-2']"
     assert_select ".fp-grid__item[class*='col-span-1']", count: 1
+    assert_select ".fp-grid__item .fp-card", count: 1
+    card_classes = css_select(".fp-card").first["class"].split
+    assert_includes card_classes, "border"
+    assert_includes card_classes, "border-[var(--card-border-color)]"
+    refute_includes card_classes, "border-0"
+    refute_includes card_classes, "border-[length:var(--card-border-width)]"
     assert_select "ul[role='list'][class*='flat-pack-list']"
+    assert_equal css_select("li[role='listitem']").size, css_select(".fp-card li[role='listitem']").size
+    assert_select ".fp-card [role='dialog']", count: 0
+    assert_select "nav.flat-pack-page-nav", count: 1
+    assert_select ".fp-card nav.flat-pack-page-nav", count: 0
     assert_select "li[role='listitem']"
     assert_select "button[data-modal-id=?]", "plugin-chatgpt-people", text: "ChatGPT"
     assert_select "button[data-modal-id=?]", "plugin-grok_bot-people", text: "Grok Bot"
@@ -157,6 +167,7 @@ class PluginsDirectoryTest < ActionDispatch::IntegrationTest
 
     assert_includes response.body, "Nothing here yet"
     assert_includes response.body, "Plugins show up here once they're added."
+    refute_select ".fp-card"
     refute_includes response.body, "&#39;"
     refute_includes response.body, "&amp;#39;"
     assert_select "li[role='listitem']", count: 0
