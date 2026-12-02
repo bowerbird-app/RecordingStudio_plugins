@@ -4,7 +4,7 @@ module RecordingStudioPlugins
   module Dashboard
     module InstallablePlugins
       CARD_LIMIT = 4
-      CardItem = Data.define(:key, :name, :image_url, :href, :external)
+      CardItem = Data.define(:key, :name, :image_url, :href, :external, :connected)
 
       class << self
         def prepare(context, _config)
@@ -42,7 +42,7 @@ module RecordingStudioPlugins
         end
 
         def card_items(context)
-          listings_for(context).reject(&:connected?).map { |listing| card_item(listing) }
+          listings_for(context).map { |listing| card_item(listing) }
         end
 
         def directory_href
@@ -72,7 +72,8 @@ module RecordingStudioPlugins
             name: listing.name,
             image_url: listing.image_url,
             href: href,
-            external: listing.setup_href.present?
+            external: listing.setup_href.present?,
+            connected: listing.connected?
           )
         end
 
