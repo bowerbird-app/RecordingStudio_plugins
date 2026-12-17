@@ -60,7 +60,7 @@ module RecordingStudioPlugins
         end
 
         def card_attributes(item)
-          attributes = { clickable: true, href: item.href, hover: :subtle }
+          attributes = { clickable: true, href: item.href, hover: :subtle, data: { turbo_frame: "_top" } }
           attributes[:target] = "_blank" if item.external
           attributes
         end
