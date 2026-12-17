@@ -8,7 +8,7 @@ module RecordingStudioPlugins
     include RootAction
     include Inbound
 
-    delegate :key, :description, :icon, :category, :position, :kind, :root?, :user?, to: :definition
+    delegate :key, :description, :icon, :category, :position, :kind, :root?, :user?, :viewer_action?, to: :definition
 
     attr_reader :definition
 
@@ -48,7 +48,8 @@ module RecordingStudioPlugins
     end
 
     def action?(can_edit:)
-      return false if user? || !can_edit
+      return false if user?
+      return false if !can_edit && !viewer_action?
       return false if hide_action?
 
       true

@@ -215,6 +215,39 @@ class PluginsDirectoryTest < ActionDispatch::IntegrationTest
     assert_response :forbidden
   end
 
+  test "viewer sees the action on a viewer_action plugin only" do
+    register_plugin(
+      :install_app,
+      name: "Install app",
+      provider: action_url_provider("Install app", "/pwa/install"),
+      viewer_action: true
+    )
+    register_plugin(
+      :workspace_tool,
+      name: "Workspace tool",
+      provider: action_url_provider("Connect", "/tools/connect")
+    )
+    viewer = User.create!(
+      email: "viewer-action-#{SecureRandom.hex(4)}@example.com",
+      password: "Password123!",
+      password_confirmation: "Password123!"
+    )
+    RecordingStudioAccessible.grant_access(recording: @root, actor: viewer, role: "view", manager_actor: @user)
+    sign_in viewer
+    switch_to_root!(@root)
+
+    get recording_studio_plugins.root_path
+
+    assert_response :success
+    assert_select "li[role='listitem']", text: /Install app/ do
+      assert_select "a[href='/pwa/install']", text: "Install app"
+    end
+    assert_select "li[role='listitem']", text: /Workspace tool/ do
+      refute_select "a[href='/tools/connect']"
+      refute_select "a", text: "Connect"
+    end
+  end
+
   test "action links are hidden without edit access" do
     viewer = User.create!(
       email: "viewer-#{SecureRandom.hex(4)}@example.com",
@@ -526,7 +559,7 @@ class PluginsDirectoryTest < ActionDispatch::IntegrationTest
     assert_response :success
   end
 
-  def register_plugin(key, provider:, name: key.to_s.capitalize)
+  def register_plugin(key, provider:, name: key.to_s.capitalize, **attributes)
     RecordingStudioPlugins.register(
       key,
       name: name,
@@ -535,8 +568,17 @@ class PluginsDirectoryTest < ActionDispatch::IntegrationTest
       icon: "cloud",
       provider: provider,
       position: 90,
-      owner: "test"
+      owner: "test",
+      **attributes
     )
+  end
+
+  def action_url_provider(label, url)
+    Class.new do
+      define_singleton_method(:status) do |_context|
+        RecordingStudioPlugins::Status.new(action_label: label, action_url: url)
+      end
+    end
   end
 
   def connected_provider

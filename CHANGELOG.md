@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.14.2] - 2026-12-17
+
+### Added
+- `viewer_action` on a registered plugin. When `true`, a non-user plugin with an action URL shows its action button to workspace members with `:view` as well as `:edit`. Default is `false`, so existing plugins still hide the button from viewers.
+
+### Upgrade notes
+- Pass `viewer_action: true` on `RecordingStudioPlugins.register` for personal or device-local actions (for example PWA "Install app"). Omit it, or leave it `false`, to keep the `:edit`-only button. Host config `overrides` cannot set this flag.
+
 ## [0.14.1] - 2026-12-02
 
 ### Changed
@@ -351,7 +359,8 @@ New addons copied from this template are born on Recording Studio 4.x.
 - Comprehensive README and documentation
 - Basic test suite with Minitest
 
-[Unreleased]: https://github.com/bowerbird-app/RecordingStudio_plugins/compare/v0.14.1...HEAD
+[Unreleased]: https://github.com/bowerbird-app/RecordingStudio_plugins/compare/v0.14.2...HEAD
+[0.14.2]: https://github.com/bowerbird-app/RecordingStudio_plugins/compare/v0.14.1...v0.14.2
 [0.14.1]: https://github.com/bowerbird-app/RecordingStudio_plugins/compare/v0.14.0...v0.14.1
 [0.14.0]: https://github.com/bowerbird-app/RecordingStudio_plugins/compare/v0.13.0...v0.14.0
 [0.13.0]: https://github.com/bowerbird-app/RecordingStudio_plugins/compare/v0.12.0...v0.13.0

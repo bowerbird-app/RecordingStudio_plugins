@@ -4,7 +4,7 @@ require "recording_studio_plugins/safe_url"
 
 module RecordingStudioPlugins
   class Definition
-    FIELDS = %i[key name description category icon provider position owner kind setup_url].freeze
+    FIELDS = %i[key name description category icon provider position owner kind setup_url viewer_action].freeze
 
     attr_reader(*FIELDS)
 
@@ -43,7 +43,8 @@ module RecordingStudioPlugins
     def self.coerce(attributes)
       typed_fields(attributes).merge(
         kind: attributes[:kind]&.to_sym,
-        setup_url: attributes[:setup_url].to_s
+        setup_url: attributes[:setup_url].to_s,
+        viewer_action: attributes[:viewer_action] ? true : false
       )
     end
 
@@ -68,6 +69,8 @@ module RecordingStudioPlugins
     def user?
       kind == :user
     end
+
+    def viewer_action? = @viewer_action
 
     def override(values)
       allowed = Override.normalize(values)
