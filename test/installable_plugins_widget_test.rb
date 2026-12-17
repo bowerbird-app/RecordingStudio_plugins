@@ -148,6 +148,27 @@ class InstallablePluginsWidgetTest < Minitest::Test
     assert_equal "recording_studio.plugins.dashboard.show_more", plugins.show_more_label
   end
 
+  def test_widget_card_links_break_out_of_the_turbo_frame
+    source = File.read(
+      File.expand_path("../lib/recording_studio_plugins/dashboard/installable_plugins/component.rb", __dir__)
+    )
+    method = source[/\n        def card_attributes\(item\).*?\n        end\n/m]
+
+    harness = Class.new
+    harness.class_eval(method)
+    internal = card_item(external: false)
+    outbound = card_item(external: true, href: "https://chatgpt.com")
+    subject = harness.new
+
+    internal_attrs = subject.card_attributes(internal)
+    outbound_attrs = subject.card_attributes(outbound)
+
+    assert_equal({ turbo_frame: "_top" }, internal_attrs[:data])
+    assert_nil internal_attrs[:target]
+    assert_equal({ turbo_frame: "_top" }, outbound_attrs[:data])
+    assert_equal "_blank", outbound_attrs[:target]
+  end
+
   def test_listing_exposes_connected_from_status
     listing = listing_for(connected: true)
 
@@ -178,6 +199,17 @@ class InstallablePluginsWidgetTest < Minitest::Test
     return unless @dashboard_stubbed
 
     Object.send(:remove_const, :RecordingStudioDashboard) if defined?(::RecordingStudioDashboard)
+  end
+
+  def card_item(external:, href: "/recording_studio_plugins/")
+    RecordingStudioPlugins::Dashboard::InstallablePlugins::CardItem.new(
+      key: :sample,
+      name: "sample",
+      image_url: nil,
+      href: href,
+      external: external,
+      connected: false
+    )
   end
 
   def register_plugin(key, connected:, kind: :user, position: 1)

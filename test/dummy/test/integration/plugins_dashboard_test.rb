@@ -52,10 +52,14 @@ class PluginsDashboardTest < ActionDispatch::IntegrationTest
     assert_includes response.body, "ChatGPT"
     assert_includes response.body, "Grok Bot"
     refute_includes css_select("[data-dashboard-placement=installable_plugins]").text, "Calendar"
-    assert_select "[data-dashboard-placement=installable_plugins] a[href='/recording_studio_plugins/']",
+    assert_select "[data-dashboard-placement=installable_plugins] a[href='/recording_studio_plugins/'][data-turbo-frame='_top']",
                   minimum: 2
-    assert_select "[data-dashboard-placement=installable_plugins] a[href='https://chatgpt.com']", text: "ChatGPT"
-    assert_select "[data-dashboard-placement=installable_plugins] a[href='https://grok.com']", text: "Grok Bot"
+    assert_select "[data-dashboard-placement=installable_plugins] a[href='/recording_studio_plugins/'][target='_blank']",
+                  count: 0
+    assert_select "[data-dashboard-placement=installable_plugins] a[href='https://chatgpt.com'][data-turbo-frame='_top'][target='_blank']",
+                  text: "ChatGPT"
+    assert_select "[data-dashboard-placement=installable_plugins] a[href='https://grok.com'][data-turbo-frame='_top'][target='_blank']",
+                  text: "Grok Bot"
     assert_select "[data-dashboard-placement=installable_plugins] svg[aria-hidden='true'] path[d*='M14.25 6.087c0-.355']"
   end
 
