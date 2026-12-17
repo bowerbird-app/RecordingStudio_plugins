@@ -251,11 +251,10 @@ class RecordingStudioPluginsTest < Minitest::Test
     assert_includes index, "with_item(span: 1)"
     assert_includes index, "FlatPack::Card::Component.new(border: :default)"
     assert_includes index, "FlatPack::List::Component.new"
-    assert_includes index, "flat_pack_page_nav("
-    assert_includes index, "round: true"
-    assert_includes index, "style: :default"
-    assert_includes index, "anchor_href: main_app.root_path"
-    assert_includes index, "anchor_tooltip: plugin_copy(\"nav.home\")"
+    assert_includes index, "flat_pack_page_nav(round: true, style: :default) do |nav|"
+    assert_includes index, "nav.with_back(href: main_app.root_path, tooltip: plugin_copy(\"nav.home\"))"
+    refute_includes index, "anchor_href"
+    refute_includes index, "with_close"
 
     inbound_listing = File.read(
       File.join(gem_root, "app/views/recording_studio_plugins/plugins/_inbound_listing.html.erb")

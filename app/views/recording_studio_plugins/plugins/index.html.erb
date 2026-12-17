@@ -1,11 +1,8 @@
 <% content_for :title, plugin_copy("directory.title") %>
 <% content_for :subtitle, plugin_copy("directory.description_html") %>
-<% flat_pack_page_nav(
-     round: true,
-     style: :default,
-     anchor_href: main_app.root_path,
-     anchor_tooltip: plugin_copy("nav.home")
-   ) %>
+<% flat_pack_page_nav(round: true, style: :default) do |nav|
+     nav.with_back(href: main_app.root_path, tooltip: plugin_copy("nav.home"))
+   end %>
 
 <% if @listings.empty? %>
   <%= render FlatPack::EmptyState::Component.new(
