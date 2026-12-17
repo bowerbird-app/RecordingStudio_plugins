@@ -33,12 +33,16 @@ class PluginsDirectoryTest < ActionDispatch::IntegrationTest
     restore_plugins!
   end
 
-  test "directory page nav offers back and a home close" do
+  test "directory page nav offers back and no close" do
     get recording_studio_plugins.root_path
 
-    assert_response :success
-    assert_select "nav.flat-pack-page-nav button[aria-label='Go back']"
-    assert_select "nav.flat-pack-page-nav a[href='/'][aria-label='Home']"
+    assert_directory_back_without_close
+  end
+
+  test "directory page nav keeps back and omits close when return_to is present" do
+    get recording_studio_plugins.root_path, params: { return_to: "/" }
+
+    assert_directory_back_without_close
   end
 
   test "directory renders plugins as two-column list items" do
@@ -475,6 +479,17 @@ class PluginsDirectoryTest < ActionDispatch::IntegrationTest
   end
 
   private
+
+  def assert_directory_back_without_close
+    assert_response :success
+    assert_select "nav.flat-pack-page-nav a[href='/'][aria-label='Home']"
+    assert_select "nav.flat-pack-page-nav button[aria-label='Go back']", count: 0
+    assert_select "nav.flat-pack-page-nav a[aria-label='Close']", count: 0
+    nav_html = css_select("nav.flat-pack-page-nav").first.to_s
+    refute_includes nav_html, "x-mark"
+    refute_includes nav_html, FlatPack::Heroicons.fetch("outline", "x-mark")
+    assert_includes nav_html, 'd="M15.75 19.5 8.25 12l7.5-7.5"'
+  end
 
   def assert_directory_apostrophes
     assert_includes response.body, "See what you can connect, and what's already set up."

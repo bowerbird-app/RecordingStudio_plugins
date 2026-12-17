@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+- The plugins directory page nav is back-only: `flat_pack_page_nav` uses the block form with `nav.with_back` to the host home page. There is no close (`×`) control, including when `?return_to=` is in the URL.
+
+### Upgrade notes
+- Hosts that overrode `plugins/index` and still want matching chrome should call `flat_pack_page_nav(round: true, style: :default) { |nav| nav.with_back(href: main_app.root_path, tooltip: plugin_copy("nav.home")) }`. The keyword `anchor_href` form also draws a close control.
+
 ## [0.14.3] - 2026-12-17
 
 ### Changed
