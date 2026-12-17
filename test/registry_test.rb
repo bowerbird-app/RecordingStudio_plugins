@@ -102,6 +102,23 @@ class RegistryTest < Minitest::Test
     assert_equal "https://example.com/docs", RecordingStudioPlugins.find(:docs).setup_url
   end
 
+  def test_viewer_action_defaults_false_and_survives_override
+    register(:install_app, owner: "my_app", name: "Install app")
+    omitted = RecordingStudioPlugins.find(:install_app)
+
+    refute omitted.viewer_action?
+    refute omitted.to_h[:viewer_action]
+    refute omitted.override(name: "Install").viewer_action?
+
+    register(:install_app, owner: "my_app", name: "Install app", viewer_action: true)
+    opted_in = RecordingStudioPlugins.find(:install_app)
+
+    assert opted_in.viewer_action?
+    assert opted_in.to_h[:viewer_action]
+    assert opted_in.override(name: "PWA").viewer_action?
+    assert_equal "PWA", opted_in.override(name: "PWA").name
+  end
+
   def test_override_ignores_kind_and_owner
     register(:google_drive, owner: "my_app", name: "Google Drive")
     definition = RecordingStudioPlugins.find(:google_drive)

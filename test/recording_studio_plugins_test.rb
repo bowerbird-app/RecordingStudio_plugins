@@ -4,7 +4,7 @@ require "test_helper"
 
 class RecordingStudioPluginsTest < Minitest::Test
   def test_version_matches_release
-    assert_equal "0.14.1", ::RecordingStudioPlugins::VERSION
+    assert_equal "0.14.2", ::RecordingStudioPlugins::VERSION
   end
 
   def test_engine_exists
@@ -377,6 +377,7 @@ class RecordingStudioPluginsTest < Minitest::Test
     assert_includes readme, "inbound_connection_status"
     assert_includes readme, "McpClientStatus"
     assert_includes readme, "setup_url"
+    assert_includes readme, "viewer_action"
     assert_includes readme, "Oauth is a hard dependency"
     assert_includes readme, "v2.20.0"
     assert_includes readme, "v0.58.0"

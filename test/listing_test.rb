@@ -131,6 +131,38 @@ class ListingTest < Minitest::Test
     )
   end
 
+  def test_default_action_requires_edit_when_an_action_url_is_present
+    listing = listing_for(provider: action_url_provider)
+
+    refute listing.viewer_action?
+    assert listing.action?(can_edit: true)
+    refute listing.action?(can_edit: false)
+  end
+
+  def test_viewer_action_shows_the_button_without_edit
+    listing = listing_for(provider: action_url_provider, viewer_action: true)
+
+    assert listing.viewer_action?
+    assert listing.action?(can_edit: true)
+    assert listing.action?(can_edit: false)
+  end
+
+  def test_viewer_action_still_hides_user_and_invalid_actions
+    user_listing = listing_for(provider: action_url_provider, kind: :user, viewer_action: true)
+    hidden_listing = listing_for(
+      key: :hidden_action,
+      provider: status_provider(
+        RecordingStudioPlugins::Status.new(action_label: "Install", action_url: "javascript:alert(1)")
+      ),
+      viewer_action: true
+    )
+
+    refute user_listing.action?(can_edit: true)
+    refute user_listing.action?(can_edit: false)
+    refute hidden_listing.action?(can_edit: true)
+    refute hidden_listing.action?(can_edit: false)
+  end
+
   def test_invalid_action_url_omits_the_action
     provider = status_provider(
       RecordingStudioPlugins::Status.new(action_label: "Connect", action_url: "javascript:alert(1)")
@@ -143,7 +175,7 @@ class ListingTest < Minitest::Test
 
   private
 
-  def listing_for(provider:, key: :sample, kind: nil)
+  def listing_for(provider:, key: :sample, kind: nil, **attributes)
     RecordingStudioPlugins.register(
       key,
       name: key.to_s,
@@ -153,9 +185,16 @@ class ListingTest < Minitest::Test
       provider: provider,
       position: 1,
       owner: "test",
-      kind: kind
+      kind: kind,
+      **attributes
     )
     RecordingStudioPlugins::Listing.new(RecordingStudioPlugins.find(key), context_for)
+  end
+
+  def action_url_provider
+    status_provider(
+      RecordingStudioPlugins::Status.new(action_label: "Install app", action_url: "/pwa/install")
+    )
   end
 
   def context_for
