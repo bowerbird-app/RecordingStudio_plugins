@@ -4,7 +4,7 @@ require "test_helper"
 
 class RecordingStudioPluginsTest < Minitest::Test
   def test_version_matches_release
-    assert_equal "0.14.3", ::RecordingStudioPlugins::VERSION
+    assert_equal "0.14.4", ::RecordingStudioPlugins::VERSION
   end
 
   def test_engine_exists

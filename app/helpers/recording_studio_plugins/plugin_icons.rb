@@ -17,7 +17,13 @@ module RecordingStudioPlugins
     end
 
     def plugin_picture_avatar(image_url, alt, size)
-      render FlatPack::Avatar::Component.new(src: image_url, size: size, shape: :square, alt: alt)
+      render FlatPack::Avatar::Component.new(
+        src: image_url,
+        size: size,
+        shape: :square,
+        alt: alt,
+        style: "background-color: transparent"
+      )
     end
 
     def plugin_placeholder_avatar(size)

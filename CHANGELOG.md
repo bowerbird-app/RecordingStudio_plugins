@@ -13,6 +13,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Upgrade notes
 - Hosts that overrode `plugins/index` and still want matching chrome should call `flat_pack_page_nav(round: true, style: :default) { |nav| nav.with_back(href: main_app.root_path, tooltip: plugin_copy("nav.home")) }`. The keyword `anchor_href` form also draws a close control.
 
+## [0.14.4] - 2026-12-18
+
+### Changed
+- Custom plugin pictures render on a transparent square avatar. Transparent PNGs no longer sit on the muted grey tile. The puzzle-piece placeholder keeps the muted background.
+
+### Upgrade notes
+- Nothing to migrate. Hosts that render `plugin_icon` / `plugin_image` get the transparent picture wrapper. Do not pass a `bg-*` class on FlatPack Avatar; class merge drops it. The helper uses `style: "background-color: transparent"` instead.
+
 ## [0.14.3] - 2026-12-17
 
 ### Changed
@@ -373,7 +381,8 @@ New addons copied from this template are born on Recording Studio 4.x.
 - Comprehensive README and documentation
 - Basic test suite with Minitest
 
-[Unreleased]: https://github.com/bowerbird-app/RecordingStudio_plugins/compare/v0.14.3...HEAD
+[Unreleased]: https://github.com/bowerbird-app/RecordingStudio_plugins/compare/v0.14.4...HEAD
+[0.14.4]: https://github.com/bowerbird-app/RecordingStudio_plugins/compare/v0.14.3...v0.14.4
 [0.14.3]: https://github.com/bowerbird-app/RecordingStudio_plugins/compare/v0.14.2...v0.14.3
 [0.14.2]: https://github.com/bowerbird-app/RecordingStudio_plugins/compare/v0.14.1...v0.14.2
 [0.14.1]: https://github.com/bowerbird-app/RecordingStudio_plugins/compare/v0.14.0...v0.14.1
