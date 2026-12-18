@@ -481,7 +481,7 @@ class PluginsAdminTest < ActionDispatch::IntegrationTest
     get recording_studio_plugins.root_path
 
     assert_response :success
-    assert_select "img[alt='Chat helper']"
+    assert_select "span[style*='background-color: transparent'] img[alt='Chat helper']"
     assert_includes response.body, "Chat helper"
     assert_includes response.body, "plugin-chatgpt-people"
     assert_select "[id='plugin-chatgpt-people']" do
@@ -502,6 +502,7 @@ class PluginsAdminTest < ActionDispatch::IntegrationTest
     assert_response :success
     assert_select "img[alt='Chat helper']", count: 0
     assert_includes response.body, "Chat helper"
+    assert_select "span[class*='bg-[var(--avatar-background-color)]']"
     assert_select "svg[aria-hidden='true'] path[d*='M14.25 6.087c0-.355']"
   end
 
