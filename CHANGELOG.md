@@ -385,8 +385,8 @@ New addons copied from this template are born on Recording Studio 4.x.
 - Comprehensive README and documentation
 - Basic test suite with Minitest
 
-[Unreleased]: https://github.com/bowerbird-app/RecordingStudio_plugins/compare/v0.14.5...HEAD
 [0.14.5]: https://github.com/bowerbird-app/RecordingStudio_plugins/compare/v0.14.4...v0.14.5
+[Unreleased]: https://github.com/bowerbird-app/RecordingStudio_plugins/compare/v0.14.5...HEAD
 [0.14.4]: https://github.com/bowerbird-app/RecordingStudio_plugins/compare/v0.14.3...v0.14.4
 [0.14.3]: https://github.com/bowerbird-app/RecordingStudio_plugins/compare/v0.14.2...v0.14.3
 [0.14.2]: https://github.com/bowerbird-app/RecordingStudio_plugins/compare/v0.14.1...v0.14.2
